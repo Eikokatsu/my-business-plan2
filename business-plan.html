@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>事業計画: AI駆動型次世代IDaaSプラットフォーム「Auth-AI Fusion」</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: "Calm Harmony" - A palette of warm neutrals (bg-stone-50), complementary blues (bg-blue-600, border-blue-500), and a subtle accent teal (text-teal-600) for a professional and calm feel. -->
+    <!-- Application Structure Plan: A single-page dashboard with a fixed sidebar navigation is chosen for its intuitive user flow. This allows stakeholders to jump to specific sections of the business plan (e.g., Market, Product, Financials) without linear scrolling. The structure is thematic, grouping related information logically. Key interactions include tabbed content for features, interactive charts for market data and projections, and clickable timelines for the roadmap. This design prioritizes ease of access to complex information, making the business plan more digestible and engaging than a traditional document. -->
+    <!-- Visualization & Content Choices: 
+    1. Market Size (Report Info) -> Goal: Compare/Show Change -> Viz: Bar Chart -> Interaction: Tooltip on hover -> Justification: Visually compelling comparison of market growth -> Library: Chart.js.
+    2. Solution Architecture (Report Info) -> Goal: Organize/Inform -> Viz: HTML/CSS Diagram -> Interaction: Highlight on hover -> Justification: Clarifies complex technical flow without technical overload -> Library: Tailwind CSS.
+    3. Go-to-Market Plan (Report Info) -> Goal: Show Change/Organize -> Viz: Interactive Timeline -> Interaction: Click to reveal details -> Justification: Clearly shows phased strategy and milestones -> Library: Custom JS/HTML/CSS.
+    4. Pricing (Report Info) -> Goal: Compare -> Viz: Interactive Cards -> Interaction: Toggle between monthly/annual -> Justification: Allows users to easily compare pricing options based on their needs -> Library: Custom JS/HTML/HTML/CSS.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background-color: #f8fafc; 
+        }
+        .section-content {
+            display: none;
+        }
+        .section-content.active {
+            display: block;
+        }
+        .nav-link {
+            transition: all 0.3s ease;
+        }
+        .nav-link.active {
+            background-color: #1d4ed8;
+            color: white;
+            font-weight: 700;
+        }
+        .nav-link:not(.active):hover {
+            background-color: #eef2ff;
+        }
+        .tab-button.active {
+            border-bottom: 2px solid #1d4ed8;
+            color: #1d4ed8;
+            font-weight: 600;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-gray-800">
+
+    <div class="flex flex-col md:flex-row min-h-screen">
+        <aside class="w-full md:w-64 bg-white border-r border-gray-200 p-4 md:p-6 sticky top-0 h-screen">
+            <h1 class="text-2xl font-bold text-blue-800 mb-2">Auth-AI Fusion</h1>
+            <p class="text-xs text-gray-500 mb-8">AI駆動型次世代IDaaS事業計画</p>
+            <nav id="navigation" class="space-y-2">
+                <a href="#summary" class="nav-link active flex items-center p-3 rounded-lg text-gray-700">
+                    <span class="mr-3">📄</span> 概要
+                </a>
+                <a href="#market" class="nav-link flex items-center p-3 rounded-lg text-gray-700">
+                    <span class="mr-3">📈</span> 市場機会
+                </a>
+                <a href="#product" class="nav-link flex items-center p-3 rounded-lg text-gray-700">
+                    <span class="mr-3">🧩</span> 製品・サービス
+                </a>
+                <a href="#technology" class="nav-link flex items-center p-3 rounded-lg text-gray-700">
+                    <span class="mr-3">⚙️</span> 技術
+                </a>
+                <a href="#business_model" class="nav-link flex items-center p-3 rounded-lg text-gray-700">
+                    <span class="mr-3">💰</span> ビジネスモデル
+                </a>
+                <a href="#strategy" class="nav-link flex items-center p-3 rounded-lg text-gray-700">
+                    <span class="mr-3">🎯</span> 市場投入戦略
+                </a>
+            </nav>
+        </aside>
+
+        <main class="flex-1 p-6 md:p-10 overflow-y-auto">
+            <section id="summary" class="section-content active">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4 border-b pb-2">エグゼクティブサマリー</h2>
+                <p class="mb-6 text-gray-600">このセクションでは、事業計画全体の要点をまとめています。私たちのビジョン、ミッション、そして解決しようとしている中心的な課題について概説します。</p>
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <p class="text-lg leading-relaxed">
+                        「Auth-AI Fusion」は、生体認証、IDaaS（Identity as a Service）、そして適応型AIを融合させた、次世代の統合認証プラットフォームです。従来のパスワードベースの認証や静的な多要素認証が抱えるセキュリティリスクと利便性の低下という課題を解決します。私たちは、AIがユーザーの行動パターンやコンテキストをリアルタイムで分析し、リスクレベルに応じて認証強度を動的に変更する「適応型信頼ベース認証」を提供します。これにより、最高レベルのセキュリティと、パスワードから解放されたシームレスなユーザー体験を両立させ、企業のデジタルトランスフォーメーションを加速させることを目指します。
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8 text-center">
+                        <div class="bg-blue-50 p-4 rounded-lg">
+                            <h3 class="text-sm font-semibold text-blue-800">目標市場規模 (5年後)</h3>
+                            <p class="text-2xl font-bold text-blue-900 mt-2">5兆円</p>
+                            <p class="text-xs text-blue-600">(国内IDaaS・サイバーセキュリティ市場)</p>
+                        </div>
+                        <div class="bg-green-50 p-4 rounded-lg">
+                            <h3 class="text-sm font-semibold text-green-800">5年後売上予測</h3>
+                            <p class="text-2xl font-bold text-green-900 mt-2">100億円</p>
+                             <p class="text-xs text-green-600">(ARRベース)</p>
+                        </div>
+                        <div class="bg-purple-50 p-4 rounded-lg">
+                            <h3 class="text-sm font-semibold text-purple-800">ターゲット顧客</h3>
+                            <p class="text-2xl font-bold text-purple-900 mt-2">1000社</p>
+                            <p class="text-xs text-purple-600">(中堅〜大企業)</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="market" class="section-content">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4 border-b pb-2">市場機会</h2>
+                <p class="mb-6 text-gray-600">ここでは、私たちが参入する市場の規模、成長性、そして競合環境について分析します。インタラクティブなグラフで市場の動向を視覚的に把握できます。</p>
+                 <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <h3 class="text-xl font-semibold mb-4">国内IDaaS関連市場の成長予測 (億円)</h3>
+                    <div class="chart-container">
+                        <canvas id="marketChart"></canvas>
+                    </div>
+                    <p class="text-sm text-gray-500 mt-4 text-center">出典: 各種市場調査レポートを基に作成。DXの加速とリモートワークの普及により、IDaaS市場は年平均25%以上の高い成長率が見込まれる。</p>
+                </div>
+            </section>
+
+            <section id="product" class="section-content">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4 border-b pb-2">製品・サービス</h2>
+                 <p class="mb-6 text-gray-600">「Auth-AI Fusion」が提供する具体的な機能と、その技術的アーキテクチャを紹介します。タブをクリックして、各機能の詳細をご覧ください。</p>
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <div class="border-b border-gray-200 mb-6">
+                        <nav class="-mb-px flex space-x-6" id="productTabs">
+                            <button class="tab-button active py-3 px-1 text-gray-600 border-transparent" data-tab="features">主要機能</button>
+                            <button class="tab-button py-3 px-1 text-gray-600 border-transparent" data-tab="architecture">アーキテクチャ</button>
+                        </nav>
+                    </div>
+
+                    <div id="features" class="tab-content active">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="border p-4 rounded-lg bg-gray-50">
+                                <h4 class="font-bold text-lg mb-2 text-blue-800">適応型AI認証</h4>
+                                <p class="text-sm">IPアドレス、デバイス情報、時間、行動パターン等をAIがリアルタイム分析。リスクに応じて認証要求を動的に変更し、不正アクセスを未然に防ぎます。</p>
+                            </div>
+                             <div class="border p-4 rounded-lg bg-gray-50">
+                                <h4 class="font-bold text-lg mb-2 text-blue-800">マルチモーダル生体認証</h4>
+                                <p class="text-sm">顔、指紋、声紋など複数の生体情報を組み合わせた認証を提供。FIDO2準拠でパスワードレスを実現し、なりすましを強力に防止します。</p>
+                            </div>
+                             <div class="border p-4 rounded-lg bg-gray-50">
+                                <h4 class="font-bold text-lg mb-2 text-blue-800">統合ID管理 (IDaaS)</h4>
+                                <p class="text-sm">SaaSや社内システムへのシングルサインオン(SSO)とIDライフサイクル管理を提供。管理者の運用負荷を大幅に削減します。</p>
+                            </div>
+                             <div class="border p-4 rounded-lg bg-gray-50">
+                                <h4 class="font-bold text-lg mb-2 text-blue-800">セキュリティダッシュボード</h4>
+                                <p class="text-sm">ログイン試行、リスク検知、アクセスログなどを可視化。インシデントの早期発見と対応を支援します。</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="architecture" class="tab-content">
+                        <h4 class="text-lg font-semibold mb-4 text-center">ソリューション概念図</h4>
+                        <div class="p-4 border rounded-lg bg-gray-50">
+                           <div class="flex flex-col md:flex-row items-center justify-center space-y-4 md:space-y-0 md:space-x-4 text-center">
+                                <div class="p-4 bg-blue-100 rounded-lg w-48">
+                                    <p class="font-bold">ユーザー & デバイス</p>
+                                    <p class="text-xs">PC, Smartphone</p>
+                                </div>
+                                <div class="text-2xl font-mono text-blue-500">&rarr;</div>
+                                <div class="p-4 bg-indigo-100 rounded-lg w-48">
+                                    <p class="font-bold">Auth-AI Fusion</p>
+                                    <p class="text-xs">SSO / 生体認証</p>
+                                </div>
+                                 <div class="text-2xl font-mono text-indigo-500">&harr;</div>
+                                 <div class="p-4 bg-purple-100 rounded-lg w-48">
+                                    <p class="font-bold">AIリスク分析エンジン</p>
+                                    <p class="text-xs">適応型アクセス制御</p>
+                                </div>
+                                <div class="text-2xl font-mono text-purple-500">&rarr;</div>
+                                <div class="p-4 bg-teal-100 rounded-lg w-48">
+                                    <p class="font-bold">各種アプリケーション</p>
+                                    <p class="text-xs">SaaS, 社内システム</p>
+                                </div>
+                           </div>
+                        </div>
+                         <p class="text-sm mt-4 text-gray-600">ユーザーからのアクセス要求はまずAuth-AI Fusionプラットフォームで受け付けられます。AIリスク分析エンジンがリアルタイムでコンテキストを評価し、適切な認証レベルを決定。承認されたユーザーのみがアプリケーションへのアクセスを許可される、というフローです。</p>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="technology" class="section-content">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4 border-b pb-2">技術</h2>
+                <p class="mb-6 text-gray-600">本製品を支える技術スタックと、コアとなるAIモデルの性能について説明します。継続的なモデル改善の成果をグラフで示します。</p>
+                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white p-6 rounded-lg shadow-sm">
+                        <h3 class="text-xl font-semibold mb-4">主要技術スタック</h3>
+                        <ul class="space-y-3">
+                            <li class="flex items-center"><span class="text-lg mr-3">🤖</span><div><span class="font-semibold">AI/ML:</span> Python (TensorFlow, PyTorch)</div></li>
+                            <li class="flex items-center"><span class="text-lg mr-3">⚙️</span><div><span class="font-semibold">バックエンド:</span> Go, gRPC, PostgreSQL</div></li>
+                            <li class="flex items-center"><span class="text-lg mr-3">🖥️</span><div><span class="font-semibold">フロントエンド:</span> TypeScript, React</div></li>
+                            <li class="flex items-center"><span class="text-lg mr-3">☁️</span><div><span class="font-semibold">インフラ:</span> Kubernetes on GCP/AWS</div></li>
+                        </ul>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-sm">
+                        <h3 class="text-xl font-semibold mb-4">AIモデル性能推移</h3>
+                        <div class="chart-container" style="height: 250px;">
+                            <canvas id="aiModelChart"></canvas>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-2 text-center">継続的な学習により、他人受入率(FAR)と本人拒否率(FRR)の両方を低減。</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="business_model" class="section-content">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4 border-b pb-2">ビジネスモデル</h2>
+                <p class="mb-6 text-gray-600">収益化の仕組みと価格設定について解説します。アクティブユーザー数に基づくシンプルなサブスクリプションモデルを採用しています。</p>
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <div class="flex justify-center items-center mb-8">
+                        <span class="mr-3 font-medium">月払い</span>
+                        <label for="billingToggle" class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" value="" id="billingToggle" class="sr-only peer">
+                            <div class="w-11 h-6 bg-gray-200 rounded-full peer peer-focus:ring-4 peer-focus:ring-blue-300 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                        </label>
+                        <span class="ml-3 font-medium">年払い (10%割引)</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+                        <div class="border-2 border-gray-200 p-6 rounded-lg">
+                            <h3 class="text-xl font-bold mb-2">Basic</h3>
+                            <p class="text-sm text-gray-500 mb-4">小規模チーム向け</p>
+                            <p class="text-3xl font-extrabold mb-4" data-price-monthly="3000" data-price-annual="32400">¥3,000</p>
+                            <p class="text-xs text-gray-500 mb-6" id="basic-unit">/ユーザー/月</p>
+                            <ul class="space-y-2 text-left text-sm">
+                                <li>✓ SSO連携 (最大5アプリ)</li>
+                                <li>✓ 多要素認証</li>
+                                <li>✓ 基本的なレポート</li>
+                            </ul>
+                        </div>
+                        <div class="border-2 border-blue-500 p-6 rounded-lg relative">
+                            <span class="absolute top-0 -translate-y-1/2 bg-blue-500 text-white text-xs font-bold px-3 py-1 rounded-full">おすすめ</span>
+                            <h3 class="text-xl font-bold mb-2 text-blue-600">Pro</h3>
+                            <p class="text-sm text-gray-500 mb-4">成長企業向け</p>
+                            <p class="text-3xl font-extrabold mb-4 text-blue-600" data-price-monthly="5000" data-price-annual="54000">¥5,000</p>
+                            <p class="text-xs text-gray-500 mb-6" id="pro-unit">/ユーザー/月</p>
+                            <ul class="space-y-2 text-left text-sm">
+                                <li>✓ Basicの全機能</li>
+                                <li>✓ 無制限のSSO連携</li>
+                                <li>✓ <strong>AI適応型認証</strong></li>
+                                <li>✓ <strong>生体認証</strong></li>
+                            </ul>
+                        </div>
+                        <div class="border-2 border-gray-200 p-6 rounded-lg">
+                            <h3 class="text-xl font-bold mb-2">Enterprise</h3>
+                            <p class="text-sm text-gray-500 mb-4">大企業向け</p>
+                            <p class="text-3xl font-extrabold mb-4">応相談</p>
+                            <p class="text-xs text-gray-500 mb-6">&nbsp;</p>
+                             <ul class="space-y-2 text-left text-sm">
+                                <li>✓ Proの全機能</li>
+                                <li>✓ 高度なセキュリティ監査ログ</li>
+                                <li>✓ 専任のサポート体制</li>
+                                <li>✓ SLA保証</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="strategy" class="section-content">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4 border-b pb-2">市場投入戦略</h2>
+                 <p class="mb-6 text-gray-600">製品を市場に投入し、顧客を獲得していくための段階的な計画を示します。タイムラインの各フェーズをクリックすると、詳細なアクションプランが表示されます。</p>
+                 <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <div class="relative pl-8 border-l-2 border-blue-200">
+                        <div class="mb-10 timeline-item cursor-pointer" data-details="details-phase1">
+                            <div class="absolute w-6 h-6 bg-blue-500 rounded-full -left-3 mt-1.5 border-4 border-white"></div>
+                            <h4 class="font-bold text-lg text-blue-700">Phase 1: MVPローンチ & 初期顧客獲得 (〜6ヶ月)</h4>
+                            <p class="text-sm text-gray-600">ターゲット: テック系スタートアップ</p>
+                        </div>
+                        <div class="mb-10 timeline-item cursor-pointer" data-details="details-phase2">
+                             <div class="absolute w-6 h-6 bg-blue-200 rounded-full -left-3 mt-1.5 border-4 border-white"></div>
+                            <h4 class="font-bold text-lg">Phase 2: 機能拡充 & パートナー連携 (〜18ヶ月)</h4>
+                            <p class="text-sm text-gray-600">ターゲット: 中堅企業</p>
+                        </div>
+                        <div class="timeline-item cursor-pointer" data-details="details-phase3">
+                            <div class="absolute w-6 h-6 bg-blue-200 rounded-full -left-3 mt-1.5 border-4 border-white"></div>
+                            <h4 class="font-bold text-lg">Phase 3: エンタープライズ展開 & グローバル化 (18ヶ月〜)</h4>
+                            <p class="text-sm text-gray-600">ターゲット: 大企業、海外市場</p>
+                        </div>
+                    </div>
+                    <div id="timeline-details" class="mt-8 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                        <div id="details-phase1" class="timeline-details-content">
+                            <h5 class="font-bold mb-2">フェーズ1詳細</h5>
+                            <ul class="list-disc list-inside text-sm space-y-1">
+                                <li>主要機能に絞ったMVPを開発し、クローズドβ版を提供</li>
+                                <li>アーリーアダプターとなる数十社を獲得し、フィードバックを収集</li>
+                                <li>コンテンツマーケティングとWebセミナーで認知度を向上</li>
+                            </ul>
+                        </div>
+                        <div id="details-phase2" class="timeline-details-content hidden">
+                            <h5 class="font-bold mb-2">フェーズ2詳細</h5>
+                            <ul class="list-disc list-inside text-sm space-y-1">
+                                <li>監査ログ、高度なレポート機能などを追加開発</li>
+                                <li>SIerや販売代理店とのパートナーシップを構築</li>
+                                <li>業界特化のソリューションパッケージを開発</li>
+                            </ul>
+                        </div>
+                        <div id="details-phase3" class="timeline-details-content hidden">
+                            <h5 class="font-bold mb-2">フェーズ3詳細</h5>
+                            <ul class="list-disc list-inside text-sm space-y-1">
+                                <li>コンプライアンス要件(SOC2, ISO27001)に対応</li>
+                                <li>専任のエンタープライズ営業チームを組成</li>
+                                <li>英語圏を皮切りに海外市場への展開を開始</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const navLinks = document.querySelectorAll('.nav-link');
+    const sections = document.querySelectorAll('.section-content');
+
+    const handleNavigation = (hash) => {
+        if (!hash) hash = '#summary';
+
+        navLinks.forEach(link => {
+            if (link.getAttribute('href') === hash) {
+                link.classList.add('active');
+            } else {
+                link.classList.remove('active');
+            }
+        });
+
+        sections.forEach(section => {
+            if ('#' + section.id === hash) {
+                section.classList.add('active');
+            } else {
+                section.classList.remove('active');
+            }
+        });
+    };
+
+    document.getElementById('navigation').addEventListener('click', function(e) {
+        if (e.target.tagName === 'A' || e.target.closest('a')) {
+            e.preventDefault();
+            const link = e.target.closest('a');
+            const hash = link.getAttribute('href');
+            window.location.hash = hash;
+            handleNavigation(hash);
+        }
+    });
+    
+    handleNavigation(window.location.hash);
+
+    const productTabs = document.getElementById('productTabs');
+    const tabButtons = productTabs.querySelectorAll('.tab-button');
+    const tabContents = document.querySelectorAll('.tab-content');
+
+    productTabs.addEventListener('click', function(e) {
+        if (e.target.tagName === 'BUTTON') {
+            const tabId = e.target.dataset.tab;
+
+            tabButtons.forEach(button => button.classList.remove('active'));
+            e.target.classList.add('active');
+
+            tabContents.forEach(content => {
+                if (content.id === tabId) {
+                    content.classList.add('active');
+                } else {
+                    content.classList.remove('active');
+                }
+            });
+        }
+    });
+
+    const billingToggle = document.getElementById('billingToggle');
+    billingToggle.addEventListener('change', function() {
+        const isAnnual = this.checked;
+        const prices = document.querySelectorAll('[data-price-monthly]');
+        
+        prices.forEach(priceEl => {
+            const monthlyPrice = parseFloat(priceEl.dataset.priceMonthly);
+            const annualPrice = parseFloat(priceEl.dataset.priceAnnual);
+            
+            if (isAnnual) {
+                priceEl.textContent = '¥' + annualPrice.toLocaleString();
+            } else {
+                priceEl.textContent = '¥' + monthlyPrice.toLocaleString();
+            }
+        });
+
+        document.getElementById('basic-unit').textContent = isAnnual ? '/ユーザー/年' : '/ユーザー/月';
+        document.getElementById('pro-unit').textContent = isAnnual ? '/ユーザー/年' : '/ユーザー/月';
+    });
+
+    const timelineItems = document.querySelectorAll('.timeline-item');
+    const timelineDetailsContents = document.querySelectorAll('.timeline-details-content');
+
+    timelineItems.forEach(item => {
+        item.addEventListener('click', () => {
+            const detailsId = item.dataset.details;
+            
+            timelineItems.forEach(i => i.querySelector('div').classList.replace('bg-blue-500', 'bg-blue-200'));
+            item.querySelector('div').classList.replace('bg-blue-200', 'bg-blue-500');
+
+            timelineDetailsContents.forEach(content => {
+                if (content.id === detailsId) {
+                    content.classList.remove('hidden');
+                } else {
+                    content.classList.add('hidden');
+                }
+            });
+        });
+    });
+
+    const marketData = {
+        labels: ['2023年', '2024年', '2025年', '2026年', '2027年', '2028年'],
+        datasets: [{
+            label: 'IDaaS市場',
+            data: [1200, 1550, 2000, 2600, 3400, 4500],
+            backgroundColor: 'rgba(59, 130, 246, 0.5)',
+            borderColor: 'rgba(59, 130, 246, 1)',
+            borderWidth: 1
+        }, {
+            label: 'ゼロトラスト関連市場',
+            data: [1800, 2400, 3200, 4300, 5800, 7500],
+            backgroundColor: 'rgba(16, 185, 129, 0.5)',
+            borderColor: 'rgba(16, 185, 129, 1)',
+            borderWidth: 1
+        }]
+    };
+    
+    new Chart(document.getElementById('marketChart'), {
+        type: 'bar',
+        data: marketData,
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    title: {
+                        display: true,
+                        text: '市場規模 (億円)'
+                    }
+                }
+            },
+            plugins: {
+                tooltip: {
+                    callbacks: {
+                        label: function(context) {
+                            let label = context.dataset.label || '';
+                            if (label) {
+                                label += ': ';
+                            }
+                            if (context.parsed.y !== null) {
+                                label += context.parsed.y.toLocaleString() + '億円';
+                            }
+                            return label;
+                        }
+                    }
+                }
+            }
+        }
+    });
+
+    const aiModelData = {
+        labels: ['v1.0', 'v1.1', 'v1.2', 'v2.0', 'v2.1'],
+        datasets: [{
+            label: '他人受入率 (FAR)',
+            data: [0.1, 0.08, 0.06, 0.03, 0.015],
+            borderColor: 'rgb(239, 68, 68)',
+            tension: 0.1
+        }, {
+            label: '本人拒否率 (FRR)',
+            data: [0.5, 0.42, 0.35, 0.2, 0.15],
+            borderColor: 'rgb(37, 99, 235)',
+            tension: 0.1
+        }]
+    };
+
+    new Chart(document.getElementById('aiModelChart'), {
+        type: 'line',
+        data: aiModelData,
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    title: {
+                        display: true,
+                        text: 'エラー率 (%)'
+                    }
+                }
+            },
+             plugins: {
+                tooltip: {
+                    callbacks: {
+                        label: function(context) {
+                            return `${context.dataset.label}: ${context.parsed.y}%`;
+                        }
+                    }
+                }
+            }
+        }
+    });
+});
+</script>
+
+</body>
+</html>
